@@ -1,0 +1,324 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Wanderlust Consultant</title>  
+  
+  <style>  
+    /* Reset */  
+    * { margin: 0; padding: 0; box-sizing: border-box; }  
+    body { font-family: Arial, sans-serif; line-height: 1.6; }  
+
+    /* ---------- OVERLAY ---------- */  
+    .overlay {  
+      position: fixed;  
+      top: 0; left: 0;  
+      width: 100%; height: 100%;  
+      z-index: 2000;  
+      display: flex;  
+      justify-content: center;  
+      align-items: center;  
+      flex-direction: column;  
+      text-align: center;  
+      background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;  
+      animation: overlayFadeIn 1.5s ease-out;  
+    }  
+    .overlay h1 {  
+      font-size: 3rem;  
+      color: white;  
+      text-shadow: 2px 2px 5px black;  
+    }  
+    .overlay p {  
+      margin-top: 15px;  
+      font-size: 1.8rem;  
+      font-weight: bold;  
+      color: #ffeb3b;  
+      text-shadow: 2px 2px 6px black;  
+      opacity: 0;  
+      transform: translateY(20px);  
+      transition: all 3s ease-in-out;  
+    }  
+    .overlay p.show {  
+      opacity: 1;  
+      transform: translateY(0);  
+    }  
+    .overlay button {  
+      margin-top: 20px;  
+      padding: 12px 25px;  
+      font-size: 1.2rem;  
+      border: none;  
+      border-radius: 6px;  
+      background: #ff9800;  
+      color: white;  
+      cursor: pointer;  
+    }  
+    .overlay button:hover { background: #e68900; }  
+    .overlay.fade-out {  
+      animation: overlayFadeOut 650ms ease-in forwards;  
+      pointer-events: none;  
+    }  
+    @keyframes overlayFadeIn {  
+      from { opacity: 0; transform: translateY(10px); }  
+      to   { opacity: 1; transform: translateY(0); }  
+    }  
+    @keyframes overlayFadeOut {  
+      from { opacity: 1; transform: translateY(0); }  
+      to   { opacity: 0; transform: translateY(-10px); visibility: hidden; }  
+    }  
+
+    /* ---------- NAVBAR ---------- */  
+    .navbar {  
+      position: fixed;  
+      top: 0; left: 0; width: 100%;  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      padding: 15px 40px;  
+      background: rgba(0,0,0,0.7);  
+      color: white;  
+      z-index: 3000;  
+    }  
+    .navbar .logo { font-size: 1.5rem; font-weight: bold; }  
+    .navbar ul { list-style: none; display: flex; gap: 20px; }  
+    .navbar ul li a {  
+      text-decoration: none;  
+      color: white;  
+      transition: color 0.3s;  
+    }  
+    .navbar ul li a:hover { color: #ff9800; }  
+
+    /* ---------- HERO ---------- */  
+    .hero {  
+      height: 100vh;  
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;  
+      display: flex;  
+      justify-content: center;  
+      align-items: center;  
+      color: white;  
+      text-align: center;  
+      padding: 20px;  
+    }  
+    .hero h1 { font-size: 3.5rem; text-shadow: 2px 2px 8px black; }  
+    .hero p { font-size: 1.3rem; margin: 15px 0; text-shadow: 1px 1px 5px black; }  
+    .btn {  
+      background: #ff9800;  
+      color: white;  
+      padding: 12px 25px;  
+      border: none;  
+      border-radius: 5px;  
+      cursor: pointer;  
+      font-size: 1rem;  
+    }  
+    .btn:hover { background: #e68900; }  
+
+    /* ---------- TRIP SECTION ---------- */  
+    .trip { padding: 60px 20px; background: #f4f4f4; text-align: center; }  
+    .trip h2 { font-size: 2rem; margin-bottom: 20px; }  
+    .company-container {  
+      display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;  
+    }  
+    .company-card {  
+      background: white;  
+      padding: 15px;  
+      border-radius: 10px;  
+      width: 280px;  
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);  
+      cursor: pointer;  
+      transition: transform 0.3s;  
+    }  
+    .company-card:hover { transform: translateY(-5px); }  
+    .company-card img {  
+      width: 100%; height: 180px;  
+      border-radius: 10px; object-fit: cover;  
+    }  
+    .company-card h3 { margin-top: 10px; }  
+
+    /* Plans */  
+    .plans.hidden { display: none; }  
+    .plans { margin-top: 40px; }  
+    .plans-container {  
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;  
+    }  
+    .plan {  
+      background: white;  
+      border-radius: 10px;  
+      width: 250px;  
+      padding: 15px;  
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);  
+    }  
+    .plan img {  
+      width: 100%; height: 150px;  
+      border-radius: 8px; object-fit: cover;  
+    }  
+    .plan h4 { margin: 10px 0; }  
+    .plan p { font-size: 0.9rem; margin: 5px 0; }  
+
+    /* ---------- TESTIMONIALS ---------- */  
+    .testimonials { padding: 60px 20px; text-align: center; background: #fff; }  
+    .testimonials h2 { font-size: 2rem; margin-bottom: 20px; }  
+    .quote {  
+      font-size: 1.2rem;  
+      font-style: italic;  
+      max-width: 800px;  
+      margin: 0 auto;  
+      color: #333;  
+    }  
+
+    /* ---------- CONTACT ---------- */  
+    .contact { padding: 60px 20px; text-align: center; background: #f4f4f4; }  
+    .contact h2 { margin-bottom: 20px; }  
+    .contact form {  
+      max-width: 400px; margin: auto; display: flex; flex-direction: column; gap: 15px;  
+    }  
+    .contact input, .contact textarea {  
+      padding: 10px; border: 1px solid #ccc; border-radius: 5px;  
+    }  
+    .contact button { background: #ff9800; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; }  
+    .contact button:hover { background: #e68900; }  
+
+    /* ---------- FOOTER ---------- */  
+    footer { padding: 20px; text-align: center; background: #222; color: white; }  
+  </style>  
+</head>  
+<body>  
+
+  <!-- Overlay -->  
+  <div class="overlay" id="landing">  
+    <h1>Welcome to Wanderlust</h1>  
+    <p id="startupQuote">"Adventure may hurt you but monotony will kill you"</p>  
+    <button id="enterBtn">Enter</button>  
+  </div>  
+
+  <!-- Navbar -->  
+  <nav class="navbar">  
+    <div class="logo">Wanderlust</div>  
+    <ul>  
+      <li><a href="#hero">Home</a></li>  
+      <li><a href="#trip">Book a Trip</a></li>  
+      <li><a href="#testimonials">Testimonials</a></li>  
+      <li><a href="#contact">Contact</a></li>  
+    </ul>  
+  </nav>  
+
+  <!-- Hero -->  
+  <section class="hero" id="hero">  
+    <div>  
+      <h1>Your Journey Begins Here</h1>  
+      <p>Explore the world with our trusted travel partners.</p>  
+      <a href="#trip"><button class="btn">Book Now</button></a>  
+    </div>  
+  </section>  
+
+  <!-- Book a Trip -->  
+  <section id="trip" class="trip">  
+    <h2>Book a Trip with Our Partners</h2>  
+    <div class="company-container">  
+      <div class="company-card" onclick="window.location.href='drbro.html'">  
+        <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=800&q=80" alt="DrBro Pravasa">  
+        <h3>DrBro Pravasa</h3>  
+      </div>  
+      <div class="company-card" onclick="window.location.href='flying.html'">  
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Flying Passport">  
+        <h3>Flying Passport</h3>  
+      </div>  
+      <div class="company-card" onclick="window.location.href='global.html'">  
+        <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=800&q=80" alt="Global Kannadiga">  
+        <h3>Global Kannadiga</h3>  
+      </div>  
+    </div>  
+  </section>
+
+    <!-- Plans -->  
+    <div id="plans" class="plans hidden">  
+      <h2 id="companyName">Plans</h2>  
+      <div class="plans-container" id="plansList"></div>  
+      <button class="btn" onclick="document.getElementById('plans').classList.add('hidden')">⬅ Back</button>  
+    </div>  
+  </section>  
+
+  <!-- Testimonials -->  
+  <section id="testimonials" class="testimonials">  
+    <h2>What Our Travelers Say</h2>  
+    <p class="quote">“Wanderlust made my Bali trip unforgettable! The process was smooth, and the service was top-notch.”</p>  
+  </section>  
+
+  <!-- Contact -->  
+  <section id="contact" class="contact">  
+    <h2>Contact Us</h2>  
+    <form action="https://api.web3forms.com/submit" method="POST">  
+      <!-- Web3Forms Access Key -->  
+      <input type="hidden" name="access_key" value="9beddced-c94c-434b-b573-6584070fd8ce">  
+
+      <input type="text" name="name" placeholder="Your Name" required>  
+      <input type="email" name="email" placeholder="Your Email" required>  
+      <textarea name="message" rows="4" placeholder="Your Message"></textarea>  
+      <button type="submit">Send</button>  
+    </form>  
+  </section>  
+
+  <!-- Footer -->  
+  <footer>  
+    <p>&copy; 2025 Wanderlust Consultant. All Rights Reserved.</p>  
+  </footer>  
+
+  <script>  
+    // Overlay transition  
+    const enterBtn = document.getElementById('enterBtn');  
+    const overlay = document.getElementById('landing');  
+    const startupQuote = document.getElementById('startupQuote');  
+    
+    window.addEventListener("load", () => {  
+      setTimeout(() => startupQuote.classList.add("show"), 300);  
+    });  
+
+    enterBtn.addEventListener('click', () => {  
+      overlay.classList.add('fade-out');  
+      overlay.addEventListener('animationend', () => {  
+        overlay.style.display = 'none';  
+      }, { once: true });  
+    });  
+
+    // Plans Data with more photos  
+    const plansData = {  
+      drbro: [  
+        { img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80", title: "Bali Escape", price: "$1200", days: "7 Days", date: "June 2025" },  
+        { img: "https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=800&q=80", title: "Thailand Adventure", price: "$1500", days: "10 Days", date: "July 2025" },  
+        { img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80", title: "Goa Beach Fun", price: "$700", days: "4 Days", date: "Aug 2025" }  
+      ],  
+      flying: [  
+        { img: "https://images.unsplash.com/photo-1473625247510-8ceb1760943f?auto=format&fit=crop&w=800&q=80", title: "Europe Tour", price: "$3000", days: "14 Days", date: "Aug 2025" },  
+        { img: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80", title: "Paris Getaway", price: "$1800", days: "5 Days", date: "Sep 2025" },  
+        { img: "https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=800&q=80", title: "Dubai Luxury Trip", price: "$2500", days: "7 Days", date: "Oct 2025" }  
+      ],  
+      global: [  
+        { img: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80", title: "Himalayan Trek", price: "$1000", days: "12 Days", date: "Oct 2025" },  
+        { img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80", title: "Kerala Backwaters", price: "$900", days: "6 Days", date: "Nov 2025" },  
+        { img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80", title: "Rajasthan Heritage", price: "$1100", days: "8 Days", date: "Dec 2025" }  
+      ]  
+    };  
+
+    function showPlans(company) {  
+      const plans = plansData[company];  
+      const plansList = document.getElementById("plansList");  
+      const companyName = document.getElementById("companyName");  
+      plansList.innerHTML = "";  
+      companyName.innerText = company === "drbro" ? "DrBro Pravasa Plans" :  
+                              company === "flying" ? "Flying Passport Plans" : "Global Kannadiga Plans";  
+      plans.forEach(plan => {  
+        plansList.innerHTML += `  
+          <div class="plan">  
+            <img src="${plan.img}" alt="${plan.title}">  
+            <h4>${plan.title}</h4>  
+            <p>Price: ${plan.price}</p>  
+            <p>Days: ${plan.days}</p>  
+            <p>Date: ${plan.date}</p>  
+          </div>  
+        `;  
+      });  
+      document.getElementById("plans").classList.remove("hidden");  
+      document.getElementById("plans").scrollIntoView({ behavior: "smooth" });  
+    }  
+  </script>  
+</body>  
+</html>

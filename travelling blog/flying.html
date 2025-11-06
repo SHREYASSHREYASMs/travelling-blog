@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flying Passport - Travel Consultant</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f4f4f4; }
+
+    /* Header */
+    header {
+      height: 60vh;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 2px 2px 8px black;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+    }
+    header h1 { font-size: 3rem; }
+    header p { font-size: 1.3rem; margin-top: 10px; }
+
+    /* CEO Info */
+    .ceo-info {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.6);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      text-align: right;
+      max-width: 400px;
+    }
+    .ceo-info h4 { margin-bottom: 5px; font-size: 1.1rem; color: #ffcc00; }
+    .ceo-info span { font-size: 0.9rem; color: white; }
+
+    /* About */
+    .about {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 30px auto;
+      width: 90%;
+      max-width: 1100px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .about h2 { color: #1e3a8a; margin-bottom: 10px; }
+
+    /* Trips */
+    .trips { padding: 40px 20px; text-align: center; background: #f4f4f4; }
+    .trips h2 { font-size: 2rem; margin-bottom: 20px; }
+    .trip-container {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;
+    }
+    .trip-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 280px;
+      padding: 15px;
+      text-align: center;
+    }
+    .trip-card img { width: 100%; height: 180px; border-radius: 10px; object-fit: cover; }
+    .trip-card h3 { margin: 10px 0; }
+    .trip-card p { font-size: 0.9rem; margin: 5px 0; }
+    .btn {
+      background: #1e3a8a; color: white; padding: 10px 20px; border: none; border-radius: 5px;
+      cursor: pointer; font-size: 1rem; margin-top: 10px;
+    }
+    .btn:hover { background: #16316a; }
+
+    /* Reviews */
+    .reviews { background: #fff; padding: 60px 20px; text-align: center; }
+    .reviews h2 { font-size: 2rem; margin-bottom: 30px; color: #1e3a8a; }
+    .review-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      justify-content: center;
+    }
+    .review-card {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .review-card p { font-style: italic; margin-bottom: 10px; }
+    .review-card h4 { color: #333; font-size: 1rem; text-align: right; }
+
+    /* Modal */
+    .modal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 2000;
+    }
+    .modal-content {
+      background: white; padding: 25px; border-radius: 10px;
+      width: 400px; max-width: 90%; text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .modal-content h2 { margin-bottom: 15px; }
+    .modal-content form { display: flex; flex-direction: column; gap: 12px; }
+    .modal-content input, .modal-content textarea {
+      padding: 10px; border: 1px solid #ccc; border-radius: 5px;
+    }
+    .close-btn { background: #555; }
+    .close-btn:hover { background: #333; }
+    .success-message {
+      display: none; background: #4caf50; color: white; padding: 15px;
+      border-radius: 8px; margin-top: 10px;
+    }
+
+    /* Footer */
+    footer { padding: 20px; text-align: center; background: #222; color: white; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Flying Passport</h1>
+    <p>Your Trusted Visa & Travel Partner</p>
+    <div class="ceo-info">
+      <h4>FOUNDER: Asha and Kiran</h4>
+      <span>Founded: 2015 | </span>
+      <span>Email: info@flyingpassport.com | </span>
+      <span>Address: MG Road, Bengaluru, Karnataka, India</span>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section class="about">
+    <h2>About Flying Passport</h2>
+    <p>
+      Flying Passport is dedicated to making your international travel smooth and stress-free.  
+      We specialize in visa processing, travel documentation, and expert guidance for destinations worldwide.  
+      Our experienced team ensures timely approvals and a hassle-free journey for every traveler.
+    </p>
+  </section>
+
+  <!-- Trips -->
+  <section class="trips">
+    <h2>Popular Trips</h2>
+    <div class="trip-container">
+      <div class="trip-card">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Europe">
+        <h3>Europe Highlights</h3>
+        <p>Duration: 12 Days</p>
+        <p>Date: Oct 2025</p>
+        <p>Price: $2200</p>
+        <p>Facilities: Guided tours, flights, hotels</p>
+        <button class="btn" onclick="openBooking('Europe Highlights')">Book Now</button>
+      </div>
+      <div class="trip-card">
+        <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=800&q=80" alt="USA">
+        <h3>USA Adventure</h3>
+        <p>Duration: 10 Days</p>
+        <p>Date: Nov 2025</p>
+        <p>Price: $2500</p>
+        <p>Facilities: Visa assistance, hotels, guided tours</p>
+        <button class="btn" onclick="openBooking('USA Adventure')">Book Now</button>
+      </div>
+      <div class="trip-card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Canada">
+        <h3>Canada Explorer</h3>
+        <p>Duration: 8 Days</p>
+        <p>Date: Dec 2025</p>
+        <p>Price: $2000</p>
+        <p>Facilities: Flight & hotel packages, sightseeing</p>
+        <button class="btn" onclick="openBooking('Canada Explorer')">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews">
+    <h2>Happy Travellers</h2>
+    <div class="review-container">
+      <div class="review-card">
+        <p>"Flying Passport made my Europe visa process so easy and fast. Excellent guidance!"</p>
+        <h4>- Ramesh P. ⭐⭐⭐⭐⭐</h4>
+      </div>
+      <div class="review-card">
+        <p>"USA trip was perfectly organized. The staff was very supportive throughout."</p>
+        <h4>- Sneha L. ⭐⭐⭐⭐</h4>
+      </div>
+      <div class="review-card">
+        <p>"Thanks to Flying Passport, our family trip abroad went smoothly. Highly recommended!"</p>
+        <h4>- Vikram D. ⭐⭐⭐⭐⭐</h4>
+      </div>
+      <div class="review-card">
+        <p>"Professional and reliable service. My Canada trip was seamless."</p>
+        <h4>- Anjali R. ⭐⭐⭐⭐</h4>
+      </div>
+      <div class="review-card">
+        <p>"Best travel agency for visa and planning. I felt taken care of at every step."</p>
+        <h4>- Karthik S. ⭐⭐⭐⭐⭐</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Modal -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <h2>Book Your Trip</h2>
+      <form id="bookingForm">
+        <input type="hidden" name="access_key" value="9beddced-c94c-434b-b573-6584070fd8ce">
+        <input type="hidden" name="subject" value="New Trip Booking Request">
+        <input type="hidden" name="Trip_Plan" id="tripName">
+        <input type="text" name="name" placeholder="Your Full Name" required>
+        <input type="email" name="email" placeholder="Your Email Address" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+        <textarea name="message" rows="3" placeholder="Additional Details (if any)"></textarea>
+        <button type="submit" class="btn">Submit Booking</button>
+        <button type="button" class="btn close-btn" onclick="closeBooking()">Cancel</button>
+      </form>
+      <div class="success-message" id="successMessage">✅ Your booking request has been sent!</div>
+    </div>
+  </div>

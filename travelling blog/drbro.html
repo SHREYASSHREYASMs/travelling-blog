@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DrBro Pravasa - Travel Consultant</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f4f4f4; }
+
+    /* Header */
+    header {
+      height: 60vh;
+      background: url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 2px 2px 8px black;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+    }
+    header h1 { font-size: 3rem; }
+    header p { font-size: 1.3rem; margin-top: 10px; }
+
+    /* CEO Info */
+    .ceo-info {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.6);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      text-align: right;
+      max-width: 400px;
+    }
+    .ceo-info h4 { margin-bottom: 5px; font-size: 1.1rem; color: #ffcc00; }
+    .ceo-info span { font-size: 0.9rem; color: white; }
+
+    /* About */
+    .about {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 30px auto;
+      width: 90%;
+      max-width: 1100px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .about h2 { color: #1e3a8a; margin-bottom: 10px; }
+
+    /* Trips */
+    .trips { padding: 40px 20px; text-align: center; background: #f4f4f4; }
+    .trips h2 { font-size: 2rem; margin-bottom: 20px; }
+    .trip-container {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;
+    }
+    .trip-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 280px;
+      padding: 15px;
+      text-align: center;
+    }
+    .trip-card img { width: 100%; height: 180px; border-radius: 10px; object-fit: cover; }
+    .trip-card h3 { margin: 10px 0; }
+    .trip-card p { font-size: 0.9rem; margin: 5px 0; }
+    .btn {
+      background: #ff9800; color: white; padding: 10px 20px; border: none; border-radius: 5px;
+      cursor: pointer; font-size: 1rem; margin-top: 10px;
+    }
+    .btn:hover { background: #e68900; }
+
+    /* Reviews */
+    .reviews { background: #fff; padding: 60px 20px; text-align: center; }
+    .reviews h2 { font-size: 2rem; margin-bottom: 30px; color: #1e3a8a; }
+    .review-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      justify-content: center;
+    }
+    .review-card {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .review-card p { font-style: italic; margin-bottom: 10px; }
+    .review-card h4 { color: #333; font-size: 1rem; text-align: right; }
+
+    /* Modal */
+    .modal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 2000;
+    }
+    .modal-content {
+      background: white; padding: 25px; border-radius: 10px;
+      width: 400px; max-width: 90%; text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .modal-content h2 { margin-bottom: 15px; }
+    .modal-content form { display: flex; flex-direction: column; gap: 12px; }
+    .modal-content input, .modal-content textarea {
+      padding: 10px; border: 1px solid #ccc; border-radius: 5px;
+    }
+    .close-btn { background: #555; }
+    .close-btn:hover { background: #333; }
+    .success-message {
+      display: none; background: #4caf50; color: white; padding: 15px;
+      border-radius: 8px; margin-top: 10px;
+    }
+
+    /* Footer */
+    footer { padding: 20px; text-align: center; background: #222; color: white; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>DrBro Pravasa</h1>
+    <p>Trusted Journeys. Memorable Experiences.</p>
+    <div class="ceo-info">
+      <h4>FOUNDER: Gagan</h4>
+      <span>Founded: 2018 | </span>
+      <span>Email: info@drbropravasa.com | </span>
+      <span>Address: RR Nagara, Bengaluru, Karnataka, India</span>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section class="about">
+    <h2>About DrBro Pravasa</h2>
+    <p>
+      At DrBro Pravasa, we believe travel is not just about visiting new places, but about creating memories that last a lifetime. 
+      Founded in 2018, our mission is to deliver trusted journeys with unforgettable experiences across India and abroad.
+    </p>
+  </section>
+
+  <!-- Trips -->
+  <section class="trips">
+    <h2>Upcoming Trips</h2>
+    <div class="trip-container">
+      <div class="trip-card">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Bali">
+        <h3>Bali Escape</h3>
+        <p>Duration: 7 Days</p>
+        <p>Date: June 2025</p>
+        <p>Price: $1200</p>
+        <p>Facilities: 4-star hotels, guided tours, local cuisine</p>
+        <button class="btn" onclick="openBooking('Bali Escape')">Book Now</button>
+      </div>
+      <div class="trip-card">
+        <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=800&q=80" alt="Thailand">
+        <h3>Thailand Adventure</h3>
+        <p>Duration: 10 Days</p>
+        <p>Date: July 2025</p>
+        <p>Price: $1500</p>
+        <p>Facilities: Beach resorts, adventure sports, cultural shows</p>
+        <button class="btn" onclick="openBooking('Thailand Adventure')">Book Now</button>
+      </div>
+      <div class="trip-card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Goa">
+        <h3>Goa Beach Fun</h3>
+        <p>Duration: 4 Days</p>
+        <p>Date: Aug 2025</p>
+        <p>Price: $700</p>
+        <p>Facilities: Beach parties, water sports, luxury stay</p>
+        <button class="btn" onclick="openBooking('Goa Beach Fun')">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews">
+    <h2>Happy Travellers</h2>
+    <div class="review-container">
+      <div class="review-card">
+        <p>"The Bali trip was absolutely amazing! Everything was well organized and hassle-free."</p>
+        <h4>- Aishwarya R. ⭐⭐⭐⭐⭐</h4>
+      </div>
+      <div class="review-card">
+        <p>"Thailand adventure was a dream come true. The cultural shows and beach resorts were top-notch!"</p>
+        <h4>- Rohit S. ⭐⭐⭐⭐</h4>
+      </div>
+      <div class="review-card">
+        <p>"Goa Beach Fun was the perfect getaway! Loved the beach parties and water sports."</p>
+        <h4>- Meera K. ⭐⭐⭐⭐⭐</h4>
+      </div>
+      <div class="review-card">
+        <p>"Our family trip with DrBro Pravasa was unforgettable. The team took care of every little detail."</p>
+        <h4>- Asha ⭐⭐⭐⭐</h4>
+      </div>
+      <div class="review-card">
+        <p>"Best travel agency experience ever! I enjoyed the smooth booking and wonderful support during the trip."</p>
+        <h4>- Kiran ⭐⭐⭐⭐⭐</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Modal -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <h2>Book Your Trip</h2>
+      <form id="bookingForm">
+        <input type="hidden" name="access_key" value="9beddced-c94c-434b-b573-6584070fd8ce">
+        <input type="hidden" name="subject" value="New Trip Booking Request">
+        <input type="hidden" name="Trip_Plan" id="tripName">
+        <input type="text" name="name" placeholder="Your Full Name" required>
+        <input type="email" name="email" placeholder="Your Email Address" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+        <textarea name="message" rows="3" placeholder="Additional Details (if any)"></textarea>
+        <button type="submit" class="btn">Submit Booking</button>
+        <button type="button" class="btn close-btn" onclick="closeBooking()">Cancel</button>
+      </form>
+      <div class="success-message" id="successMessage">✅ Your booking request has been sent!</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 DrBro Pravasa. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const bookingModal = document.getElementById("bookingModal");
+    const tripNameField = document.getElementById("tripName");
+    const bookingForm = document.getElementById("bookingForm");
+    const successMessage = document.getElementById("successMessage");
+
+    function openBooking(planName) {
+      tripNameField.value = planName;
+      bookingModal.style.display = "flex";
+    }
+
+    function closeBooking() {
+      bookingModal.style.display = "none";
+      successMessage.style.display = "none";
+      bookingForm.reset();
+    }
+
+    bookingForm.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const formData = new FormData(bookingForm);
+      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData });
+      if (response.ok) {
+        successMessage.style.display = "block";
+        bookingForm.reset();
+      } else {
+        alert("❌ Failed to send booking. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>
